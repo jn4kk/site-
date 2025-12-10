@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportWear - Íslenska íþróttayfirlit</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">SportWear</div>
+            <nav>
+                <ul>
+                    <li><a href="#products" class="nav-text" data-is="Vörur" data-en="Products">Vörur</a></li>
+                    <li><a href="#about" class="nav-text" data-is="Um okkur" data-en="About">Um okkur</a></li>
+                    <li><a href="#contact" class="nav-text" data-is="Samband" data-en="Contact">Samband</a></li>
+                </ul>
+            </nav>
+            <div class="header-buttons">
+                <div class="language-switcher">
+                    <button class="lang-btn active" data-lang="is">Íslenska</button>
+                    <button class="lang-btn" data-lang="en">English</button>
+                </div>
+                <button class="cart-btn" id="cartBtn">
+                    🛒 <span class="cart-label" data-is="Karfan" data-en="Cart">Karfan</span> <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1 class="hero-title" data-is="Íþróttafatnað af gæðum" data-en="Premium Sports Clothing">Íþróttafatnað af gæðum</h1>
+            <p class="hero-subtitle" data-is="Veldu úr bestu söfnunum okkar" data-en="Choose from our best collections">Veldu úr bestu söfnunum okkar</p>
+        </section>
+
+        <section class="products" id="products">
+            <div class="container">
+                <h2 class="products-title" data-is="Okkar vörur" data-en="Our Products">Okkar vörur</h2>
+                
+                <!-- Категория фильтры -->
+                <div class="category-filter">
+                    <button class="category-btn active" data-category="jackets" data-is="Koftar og fatalínur" data-en="Jackets & Hoodies">Koftar og fatalínur</button>
+                    <button class="category-btn" data-category="pants" data-is="Buxur" data-en="Pants">Buxur</button>
+                    <button class="category-btn" data-category="shoes" data-is="Skór" data-en="Shoes">Skór</button>
+                </div>
+
+                <div class="products-grid" id="productsGrid">
+                    <!-- Товары будут загружены через JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal gluggi fyrir vöruskoðun -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-body">
+                <div class="product-images">
+                    <div class="main-image">
+                        <img id="mainImage" src="" alt="Vara mynd">
+                    </div>
+                    <div class="thumbnail-images" id="thumbnails">
+                        <!-- Smámyndir munu hlaðast inn -->
+                    </div>
+                </div>
+                <div class="product-info">
+                    <h2 id="productName"></h2>
+                    <p id="productDescription"></p>
+                    <div class="price-section">
+                        <span class="price" id="productPrice"></span>
+                        <span class="old-price" id="productOldPrice"></span>
+                    </div>
+                    <div class="size-selector">
+                        <label class="size-label" data-is="Stærð:" data-en="Size:">Stærð:</label>
+                        <select id="sizeSelect">
+                            <option>XS</option>
+                            <option>S</option>
+                            <option>M</option>
+                            <option>L</option>
+                            <option>XL</option>
+                            <option>XXL</option>
+                        </select>
+                    </div>
+                    <div class="quantity-selector">
+                        <label class="quantity-label" data-is="Magn:" data-en="Quantity:">Magn:</label>
+                        <button id="decrement">-</button>
+                        <input type="number" id="quantity" value="1" min="1">
+                        <button id="increment">+</button>
+                    </div>
+                    <button class="add-to-cart-btn" id="addToCartBtn" data-is="Bæta í körfu" data-en="Add to Cart">Bæta í körfu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal gluggi fyrir körfu -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content cart-modal-content">
+            <span class="close" id="closeCartModal">&times;</span>
+            <h2 class="cart-title" data-is="Þín karfa" data-en="Your Cart">Þín karfa</h2>
+            <div class="cart-items" id="cartItems">
+                <!-- Vörur í körfu -->
+            </div>
+            <div class="cart-summary">
+                <p class="cart-total-label"><span data-is="Samtals:" data-en="Total:">Samtals:</span> <span id="cartTotal">0</span> kr</p>
+                <button class="checkout-btn" id="checkoutBtn" data-is="Ljúka við pöntun" data-en="Checkout">Ljúka við pöntun</button>
+                <button class="continue-shopping-btn" id="continueShopping" data-is="Halda áfram að kaupa" data-en="Continue Shopping">Halda áfram að kaupa</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p class="footer-text" data-is="&copy; 2024 SportWear. Öll réttindi áskilin." data-en="&copy; 2024 SportWear. All rights reserved.">&copy; 2024 SportWear. Öll réttindi áskilin.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
